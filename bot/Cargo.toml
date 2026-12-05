@@ -4,21 +4,25 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-anyhow = "1.0.102"
+anyhow = "1.0.105"
 dotenv = "0.15.0"
-poise = "0.7.0"
+poise = "0.7.1"
 serenity = "0.12.5"
-tokio = { version = "1.51.1", features = ["full"] }
-chrono = "0.4.44"
-sea-orm = { version = "2.0.0", features = [
+tokio = { version = "1.54.1", features = ["full"] }
+chrono = "0.4.45"
+sea-orm = { version = "2.0.4", features = [
   "sqlx-postgres",
   "runtime-tokio-rustls",
+] }
+# only needed to install aws-lc-rs as default provider; serenity/reqwest expose no feature for it
+rustls = { version = "0.23.46", default-features = false, features = [
+  "aws_lc_rs",
 ] }
 entity = { path = "entity" }
 migration = { path = "migration" }
 tracing-subscriber = "0.3.23"
 tracing = "0.1.44"
-uuid = { version = "1.23.0", features = ["v4"] }
+uuid = { version = "1.29.3", features = ["v4"] }
 
 [dev-dependencies]
 sea-orm = { version = "=2.0.4", features = ["sqlx-sqlite"] }

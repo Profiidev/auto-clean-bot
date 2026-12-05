@@ -11,6 +11,10 @@ use tracing_subscriber::{EnvFilter, fmt::layer, layer::SubscriberExt, util::Subs
 
 #[tokio::main]
 async fn main() {
+  // aws-lc-rs provider enables X25519MLKEM768 post-quantum key exchange; reqwest picks up the process default
+  rustls::crypto::aws_lc_rs::default_provider()
+    .install_default()
+    .expect("Failed to install rustls crypto provider");
   #[cfg(debug_assertions)]
   dotenv::dotenv().ok();
   tracing_subscriber::registry()
