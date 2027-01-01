@@ -1,6 +1,6 @@
 services:
   bot:
-    image: ghcr.io/profiidev/images/rust-musl-watch:main@sha256:b40f893446b80ba8d5c5ac9c80031b92b4355a21b388fd3b2c30fc1830ecb03e
+    image: ghcr.io/profiidev/images/rust-musl-watch:main@sha256:cb3003198f81e153990081d219376e274365f244a21000140e5abdf90c27013f
     volumes:
       - ./bot:/app
     tty: true
@@ -11,7 +11,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:latest@sha256:3a4264520e121176619f54ff867d12774bc81e95e7b84db58d63bccdb6144b81
+    image: postgres:latest@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
     restart: unless-stopped
     volumes:
       - ./postgres:/var/lib/postgresql/data
